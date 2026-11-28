@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080a0a">
+    <title>Who Would Win? Head-to-Head Sprint Comparison | How Fast Am I?</title>
+    <meta name="description" content="Compare two sprint times over 40 yards, 60m, 100m, or a custom distance. See who finishes first, the time difference, and the estimated gap at the finish.">
+    <link rel="canonical" href="https://howfastami.app/sprint-comparison/">
+    <link rel="alternate" hreflang="en" href="https://howfastami.app/sprint-comparison/">
+    <link rel="alternate" hreflang="x-default" href="https://howfastami.app/sprint-comparison/">
+    <link rel="icon" href="../assets/app-icon.png">
+    <link rel="stylesheet" href="../styles.css?v=sprint-tools-1">
+    <script src="../app.js?v=locale-2" defer></script>
+    <script src="../sprint-tools.js?v=1" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../" aria-label="How Fast Am I home"><img src="../assets/app-icon.png" alt=""><span>How Fast <em>Am I?</em></span></a>
+        <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-nav-toggle><span></span><span></span><span></span></button>
+        <nav class="nav" aria-label="Main navigation" data-nav data-open="false">
+          <a href="../sprint-time-calculator/">100m calculator</a>
+          <a href="../40-yard-dash/">40-yard dash</a>
+          <a href="./" aria-current="page">Compare sprinters</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <header class="page-hero">
+        <div class="wrap">
+          <p class="eyebrow">Head-to-head sprint comparison</p>
+          <h1>Who would <span class="lit">win?</span></h1>
+          <p>Put two sprinters on the same start line. Enter their times for one distance to see who finishes first and how close the race might look.</p>
+        </div>
+      </header>
+      <section class="section calculator-section" aria-labelledby="race-title">
+        <div class="wrap calculator-layout">
+          <form class="calculator-card" data-race-tool>
+            <h2 id="race-title">Compare sprint times</h2>
+            <div class="calculator-fields">
+              <label><span>Race distance</span><input type="number" name="distance" min="1" max="1000" step="0.001" value="100" required inputmode="decimal"></label>
+              <label><span>Distance unit</span><select name="unit"><option value="m">Metres</option><option value="yd">Yards</option></select></label>
+              <label><span>Runner A name (optional)</span><input type="text" name="nameA" maxlength="40" placeholder="Runner A"></label>
+              <label><span>Runner B name (optional)</span><input type="text" name="nameB" maxlength="40" placeholder="Runner B"></label>
+              <label><span>Runner A time (seconds)</span><input type="number" name="timeA" min="0.01" max="3600" step="0.01" value="11.00" required inputmode="decimal"></label>
+              <label><span>Runner B time (seconds)</span><input type="number" name="timeB" min="0.01" max="3600" step="0.01" value="11.20" required inputmode="decimal"></label>
+            </div>
+            <button class="calculator-submit" type="submit">Compare runners</button>
+            <div class="calculator-result tool-result" aria-live="polite" aria-atomic="true">
+              <p>Result from the entered times</p>
+              <strong data-race-winner>Runner A wins</strong>
+              <div data-race-detail>By 0.20 s · estimated finish gap: 1.79 m</div>
+              <div data-race-speeds>Runner A: 32.7 km/h · Runner B: 32.1 km/h average</div>
+            </div>
+            <noscript><p>Enable JavaScript to compare your own runners. The example below shows how the finish gap is estimated.</p></noscript>
+          </form>
+          <article class="prose">
+            <section>
+              <h2>What does a 0.20-second lead look like?</h2>
+              <p>Over 100 metres, a runner who finishes in 11.00 seconds beats a runner who finishes in 11.20 seconds by 0.20 seconds. If the slower runner were moving at their average race speed, they would still have about 1.79 metres to go when the winner finishes.</p>
+              <p>The tool estimates that gap by multiplying the slower runner’s average speed by the time difference. Actual gaps depend on how each runner accelerates and slows down.</p>
+            </section>
+            <section>
+              <h2>Make the comparison fair</h2>
+              <p>Use times from the same distance and similar timing, starts, and conditions. For a 40-yard matchup, enter 40 and select yards. <a href="../40-yard-dash/">See verified NFL Combine times</a> for a benchmark, or use the <a href="../sprint-time-calculator/">100m sprint estimator</a> if you only have a time for a shorter distance.</p>
+            </section>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="wrap footer-links"><a href="../">How Fast Am I? home</a><a href="../support.html">Support</a></div></footer>
+  </body>
+</html>

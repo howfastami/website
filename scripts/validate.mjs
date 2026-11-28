@@ -6,9 +6,11 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const pages = (await readdir(root)).filter((name) => extname(name) === '.html');
 const locales = (await readdir(join(root, 'locales'))).filter((name) => name.endsWith('.json'))
   .map((name) => name.slice(0, -5));
+const tools = ['sprint-time-calculator', '40-yard-dash', 'sprint-comparison']
+  .map((page) => join(page, 'index.html'));
 const files = [...pages, ...locales.flatMap((locale) => pages
   .filter((page) => page !== '404.html').map((page) => join(locale, page))),
-  join('sprint-time-calculator', 'index.html')];
+  ...tools];
 const failures = [];
 const site = 'https://howfastami.app/';
 const sitemap = await readFile(join(root, 'sitemap.xml'), 'utf8');
@@ -19,7 +21,8 @@ for (const file of files) {
   if (!/<title>[^<]+<\/title>/.test(html)) failures.push(`${file}: missing title`);
   const language = html.match(/<html\s+[^>]*\blang="([^"]+)"/)?.[1];
   const folder = dirname(file);
-  const expected = folder === '.' || file === join('sprint-time-calculator', 'index.html') ? 'en' : folder;
+  const isEnglishOnlyTool = tools.includes(file);
+  const expected = folder === '.' || isEnglishOnlyTool ? 'en' : folder;
   if (language?.toLowerCase() !== expected) failures.push(`${file}: incorrect language`);
   if (file !== '404.html') {
     if (!/<meta\b[^>]*\bname="description"/.test(html)) failures.push(`${file}: missing description`);
@@ -27,7 +30,6 @@ for (const file of files) {
     const canonical = html.match(/<link\b[^>]*\brel="canonical"[^>]*>/)?.[0];
     if (!canonical?.includes(`href="${url}"`)) failures.push(`${file}: incorrect canonical URL`);
     if (!sitemap.includes(`<loc>${url}</loc>`)) failures.push(`${file}: missing sitemap entry`);
-    const isEnglishOnlyTool = file === join('sprint-time-calculator', 'index.html');
     for (const alternate of isEnglishOnlyTool ? ['en', 'x-default'] : ['en', ...locales, 'x-default']) {
       const alternateUrl = site + (alternate === 'x-default' || alternate === 'en' ? '' : alternate + '/') +
         (file.endsWith('index.html') ? '' : file.split('/').at(-1));

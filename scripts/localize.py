@@ -250,7 +250,8 @@ def main():
             path = ROOT / ('' if current == 'en' else current) / page
             update(path, render(page, current, dictionary), args.check)
     entries = [SITE + public_path(page, slug) for slug in LOCALES for page in PAGES]
-    entries.insert(1, SITE + '/sprint-time-calculator/')
+    entries[1:1] = [SITE + '/' + page + '/' for page in
+                    ('sprint-time-calculator', '40-yard-dash', 'sprint-comparison')]
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sitemap += ''.join(f'  <url><loc>{url}</loc></url>\n' for url in entries) + '</urlset>\n'
     update(ROOT / 'sitemap.xml', sitemap, args.check)

@@ -588,6 +588,13 @@ h2 { font-size: clamp(2.8rem, 5.5vw, 5.4rem); font-weight: 900; text-transform: 
 .calculator-result dd { margin: 0; font-size: 1.2rem; font-weight: 900; }
 .calculator-note { margin: 0; color: var(--muted); font-size: .92rem; }
 .calculator-copy section:first-child { padding-top: .5rem; }
+.tool-result { overflow-wrap: anywhere; }
+.tool-result > strong { font-size: clamp(2.4rem, 5vw, 4rem); }
+.tool-result > div + div { margin-top: .5rem; }
+.tool-table-wrap { overflow-x: auto; }
+.tool-table { width: 100%; border-collapse: collapse; text-align: start; }
+.tool-table :is(th, td) { padding: .65rem .5rem; border-bottom: 1px solid var(--line); text-align: start; }
+.tool-table td { white-space: nowrap; }
 
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; gap: 1rem; }
