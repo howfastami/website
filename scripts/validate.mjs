@@ -7,7 +7,8 @@ const pages = (await readdir(root)).filter((name) => extname(name) === '.html');
 const locales = (await readdir(join(root, 'locales'))).filter((name) => name.endsWith('.json'))
   .map((name) => name.slice(0, -5));
 const files = [...pages, ...locales.flatMap((locale) => pages
-  .filter((page) => page !== '404.html').map((page) => join(locale, page)))];
+  .filter((page) => page !== '404.html').map((page) => join(locale, page))),
+  join('sprint-time-calculator', 'index.html')];
 const failures = [];
 const site = 'https://howfastami.app/';
 const sitemap = await readFile(join(root, 'sitemap.xml'), 'utf8');
@@ -18,7 +19,7 @@ for (const file of files) {
   if (!/<title>[^<]+<\/title>/.test(html)) failures.push(`${file}: missing title`);
   const language = html.match(/<html\s+[^>]*\blang="([^"]+)"/)?.[1];
   const folder = dirname(file);
-  const expected = folder === '.' ? 'en' : folder;
+  const expected = folder === '.' || file === join('sprint-time-calculator', 'index.html') ? 'en' : folder;
   if (language?.toLowerCase() !== expected) failures.push(`${file}: incorrect language`);
   if (file !== '404.html') {
     if (!/<meta\b[^>]*\bname="description"/.test(html)) failures.push(`${file}: missing description`);
@@ -26,14 +27,21 @@ for (const file of files) {
     const canonical = html.match(/<link\b[^>]*\brel="canonical"[^>]*>/)?.[0];
     if (!canonical?.includes(`href="${url}"`)) failures.push(`${file}: incorrect canonical URL`);
     if (!sitemap.includes(`<loc>${url}</loc>`)) failures.push(`${file}: missing sitemap entry`);
-    for (const alternate of ['en', ...locales, 'x-default']) {
+    const isEnglishOnlyTool = file === join('sprint-time-calculator', 'index.html');
+    for (const alternate of isEnglishOnlyTool ? ['en', 'x-default'] : ['en', ...locales, 'x-default']) {
       const alternateUrl = site + (alternate === 'x-default' || alternate === 'en' ? '' : alternate + '/') +
         (file.endsWith('index.html') ? '' : file.split('/').at(-1));
+      if (isEnglishOnlyTool) {
+        if (!html.toLowerCase().includes(`hreflang="${alternate}" href="${url.toLowerCase()}"`)) {
+          failures.push(`${file}: missing alternate for ${alternate}`);
+        }
+        continue;
+      }
       if (!html.toLowerCase().includes(`hreflang="${alternate}" href="${alternateUrl.toLowerCase()}"`)) {
         failures.push(`${file}: missing alternate for ${alternate}`);
       }
     }
-    if ((html.match(/<details class="language-picker\b/g) ?? []).length !== 2) {
+    if (!isEnglishOnlyTool && (html.match(/<details class="language-picker\b/g) ?? []).length !== 2) {
       failures.push(`${file}: expected a header and footer language picker`);
     }
   }

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080a0a">
+    <meta name="description" content="Estimate your 100m sprint time from a 30m, 40-yard, 60m, or other timed sprint. Free browser calculator with start-type adjustment and no sign-up.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://howfastami.app/sprint-time-calculator/">
+    <meta property="og:title" content="Sprint Time Calculator — Estimate Your 100m Time">
+    <meta property="og:description" content="Convert a timed sprint from 10m to 100m into an estimated 100m performance.">
+    <meta property="og:image" content="https://howfastami.app/assets/splash-screen.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sprint Time Calculator — Estimate Your 100m Time">
+    <meta name="twitter:description" content="Convert a 30m, 40-yard, 60m, or another sprint into an estimated 100m time.">
+    <title>Sprint Time Calculator — Estimate Your 100m Time</title>
+    <link rel="canonical" href="https://howfastami.app/sprint-time-calculator/">
+    <link rel="alternate" hreflang="en" href="https://howfastami.app/sprint-time-calculator/">
+    <link rel="alternate" hreflang="x-default" href="https://howfastami.app/sprint-time-calculator/">
+    <link rel="icon" href="../assets/app-icon.png">
+    <link rel="apple-touch-icon" href="../assets/app-icon.png">
+    <link rel="stylesheet" href="../styles.css?v=seo-1">
+    <script src="../config.js" defer></script>
+    <script src="../app.js?v=locale-2" defer></script>
+    <script src="../calculator.js?v=seo-1" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://howfastami.app/sprint-time-calculator/#app",
+            "name": "How Fast Am I? Sprint Time Calculator",
+            "url": "https://howfastami.app/sprint-time-calculator/",
+            "applicationCategory": "SportsApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "description": "A free calculator that estimates a 100 metre sprint time from a timed run over another distance.",
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://howfastami.app/"},
+              {"@type": "ListItem", "position": 2, "name": "Sprint Time Calculator", "item": "https://howfastami.app/sprint-time-calculator/"}
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I estimate a 100m time from a 60m time?",
+                "acceptedAnswer": {"@type": "Answer", "text": "Enter 60 metres and your recorded time, then choose your sex and start type. The calculator uses a sprint split profile rather than assuming constant speed, because acceleration changes how shorter sprints translate to 100 metres."}
+              },
+              {
+                "@type": "Question",
+                "name": "Can I convert a 40-yard dash to a 100m time?",
+                "acceptedAnswer": {"@type": "Answer", "text": "Yes. Select yards, enter 40 and your time, and choose the start that best matches your run. Treat the result as an estimate because timing systems and start procedures differ."}
+              },
+              {
+                "@type": "Question",
+                "name": "Is the estimated 100m time official?",
+                "acceptedAnswer": {"@type": "Answer", "text": "No. It is a projection for comparison and training context. An official 100m time requires a properly timed 100m race."}
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../" aria-label="How Fast Am I home"><img src="../assets/app-icon.png" alt=""><span>How Fast <em>Am I?</em></span></a>
+        <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-nav-toggle><span></span><span></span><span></span></button>
+        <nav class="nav" aria-label="Main navigation" data-nav data-open="false">
+          <a aria-current="page" href="./">Calculator</a><a href="../#how-it-works">How it works</a><a href="../support.html">Support</a><a class="nav-cta button-sheen" href="../#download">Get the app</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <header class="page-hero calculator-hero">
+        <div class="wrap">
+          <p class="eyebrow">Free sprint converter</p>
+          <h1>Estimate your <span class="lit">100m time.</span></h1>
+          <p>Convert a 30m, 40-yard, 60m, or other timed sprint into an estimated 100m performance. The calculator runs in your browser and needs no account.</p>
+        </div>
+      </header>
+
+      <section class="section calculator-section" aria-labelledby="calculator-title">
+        <div class="wrap calculator-layout">
+          <form class="calculator-card" data-sprint-calculator>
+            <div>
+              <p class="section-kicker">Your timed sprint</p>
+              <h2 id="calculator-title">Sprint time calculator</h2>
+            </div>
+            <div class="calculator-fields">
+              <label><span>Distance</span><input name="distance" type="number" min="10" max="328.08" step="0.01" value="60" inputmode="decimal" required></label>
+              <label><span>Unit</span><select name="unit"><option value="m">metres</option><option value="yd">yards</option><option value="ft">feet</option></select></label>
+              <label><span>Time (seconds)</span><input name="time" type="number" min="1" step="0.01" value="7.50" inputmode="decimal" required></label>
+              <label><span>Sex</span><select name="sex"><option value="male">Male</option><option value="female">Female</option></select></label>
+              <label class="calculator-wide"><span>Start type</span><select name="start"><option value="blocks">Starting blocks</option><option value="standing">Standing start</option><option value="flying">Flying start</option></select></label>
+            </div>
+            <button class="calculator-submit button-sheen" type="submit">Calculate my 100m estimate</button>
+            <p class="calculator-error" data-calculator-error aria-live="polite"></p>
+            <div class="calculator-result" data-calculator-output tabindex="-1" aria-live="polite">
+              <p>Estimated 100m time</p>
+              <strong data-estimate>11.64 s</strong>
+              <dl><div><dt>Estimated 100m speed</dt><dd data-speed>30.9 km/h</dd></div><div><dt>Your average input speed</dt><dd data-input-pace>28.8 km/h</dd></div></dl>
+            </div>
+            <p class="calculator-note">This is a projection, not an official race result. Hand timing, weather, surface, footwear, and the exact start procedure can change the result.</p>
+          </form>
+
+          <article class="calculator-copy prose">
+            <section>
+              <p class="section-kicker">How it works</p>
+              <h2>Short sprint speed is not constant.</h2>
+              <p>A simple pace calculation can make short sprints look unrealistically fast over 100m. This calculator models the changing 10m segments of a sprint, including the acceleration phase, then projects the observed run to 100 metres.</p>
+              <p>Starting blocks and standing starts include acceleration from rest. A flying start begins after a run-up, so the same split usually converts to a slower 100m estimate.</p>
+            </section>
+            <section>
+              <h2>60m to 100m example</h2>
+              <p>For a male athlete using starting blocks, <strong>60m in 7.50 seconds produces an estimated 100m time of 11.64 seconds</strong>. The estimate is useful for comparison, but it does not replace a fully timed 100m race.</p>
+            </section>
+            <section class="faq">
+              <h2>Frequently asked questions</h2>
+              <details><summary>How do I estimate a 100m time from a 60m time?</summary><p>Enter 60 metres and your recorded time, then choose your sex and start type. The model accounts for the way acceleration changes across a sprint.</p></details>
+              <details><summary>Can I convert a 40-yard dash to a 100m time?</summary><p>Yes. Select yards and enter 40. Choose the start that best matches the run. Timing systems differ, so use the result as a comparison rather than an official equivalent.</p></details>
+              <details><summary>Why does start type matter?</summary><p>A flying sprint begins after a run-up, while a standing or block start includes acceleration from rest. Equal split times therefore do not represent equal 100m ability.</p></details>
+              <details><summary>Is the estimated time official?</summary><p>No. An official time requires a timed 100m race under defined competition conditions.</p></details>
+            </section>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="../"><img src="../assets/app-icon.png" alt=""><span>How Fast <em>Am I?</em></span></a><p>A sprint time converter for athletes and coaches who want to estimate a 100m time from a timed run over another distance.</p></div><div><h3>Tools</h3><div class="footer-links"><a href="./">Sprint calculator</a><a href="../#how-it-works">How it works</a><a href="../#download">Get the app</a></div></div><div><h3>Help</h3><div class="footer-links"><a href="../support.html">Support</a><a href="../privacy.html">Privacy policy</a><a href="../terms.html">Terms of use</a></div></div></div><div class="footer-bottom"><span>© <span data-year>2026</span> How Fast Am I. All rights reserved.</span><span>Made for fast people everywhere.</span></div></div></footer>
+  </body>
+</html>

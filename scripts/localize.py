@@ -65,7 +65,7 @@ def relative_path(page, current, target):
 
 def nodes(soup):
     for el in soup.find_all(True):
-        if el.name == 'meta' and (el.get('name') == 'description' or
+        if el.name == 'meta' and (el.get('name') in ('description', 'twitter:title', 'twitter:description') or
                                    el.get('property') in ('og:title', 'og:description')):
             yield el, 'content'
         for attr in ('alt', 'aria-label', 'data-store-unavailable'):
@@ -194,6 +194,8 @@ def render(page, current, dictionary):
         soup.html['lang'] = LOCALES[current][2]
         if current == 'ar':
             soup.html['dir'] = 'rtl'
+        for schema in soup.find_all('script', attrs={'type': 'application/ld+json'}):
+            schema.decompose()
         for el, attr in sorted(nodes(soup), key=lambda pair: pair[1] is None):
             if not el.parent or (attr is None and el.has_attr('data-store-label')):
                 continue
@@ -248,6 +250,7 @@ def main():
             path = ROOT / ('' if current == 'en' else current) / page
             update(path, render(page, current, dictionary), args.check)
     entries = [SITE + public_path(page, slug) for slug in LOCALES for page in PAGES]
+    entries.insert(1, SITE + '/sprint-time-calculator/')
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sitemap += ''.join(f'  <url><loc>{url}</loc></url>\n' for url in entries) + '</urlset>\n'
     update(ROOT / 'sitemap.xml', sitemap, args.check)
