@@ -56,7 +56,7 @@ for (const file of files) {
     .map((match) => match[1].split('#')[0].split('?')[0])
     .filter((value) => value && !/^(?:https?:|mailto:|tel:|data:)/.test(value));
   for (const reference of localReferences) {
-    const target = resolve(dirname(path), reference);
+    const target = reference.startsWith('/') ? resolve(root, '.' + reference) : resolve(dirname(path), reference);
     try {
       if ((await stat(target)).isDirectory()) await stat(join(target, 'index.html'));
     } catch {
@@ -67,6 +67,12 @@ for (const file of files) {
 
 const cname = (await readFile(join(root, 'CNAME'), 'utf8')).trim();
 if (cname !== 'howfastami.app') failures.push('CNAME must contain only howfastami.app');
+
+const appAds = (await readFile(join(root, 'app-ads.txt'), 'utf8')).trim();
+const expectedAppAds = 'google.com, pub-9934790536825541, DIRECT, f08c47fec0942fa0';
+if (appAds !== expectedAppAds) {
+  failures.push('app-ads.txt does not contain the expected AdMob authorized-seller record');
+}
 
 const config = await readFile(join(root, 'config.js'), 'utf8');
 if (!config.includes('com.benpotter.howfastami')) failures.push('Android package store URL is missing');

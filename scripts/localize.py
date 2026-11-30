@@ -12,6 +12,7 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://howfastami.app'
 PAGES = ('index.html', 'support.html', 'privacy.html', 'terms.html', 'account-deletion.html')
+TOOL_PAGES = ('sprint-time-calculator', '40-yard-dash', 'sprint-comparison')
 LOCALES = {
     'en': ('English', 'English', 'en'),
     'es': ('Español', 'Spanish', 'es'),
@@ -41,7 +42,7 @@ INLINE = {'a', 'b', 'br', 'em', 'small', 'span', 'strong'}
 BLOCK = {'a', 'button', 'figcaption', 'h1', 'h2', 'h3', 'li', 'p', 'small',
          'span', 'strong', 'summary', 'title'}
 TOKEN = re.compile(r'\{/?[0-9]+\}')
-CACHE_VERSION = 'locale-2'
+CACHE_VERSION = 'footer-stores-1'
 GENERATED = re.compile(r'<!-- i18n:([\w-]+) -->.*?<!-- /i18n:\1 -->', re.S)
 
 
@@ -184,11 +185,27 @@ def generated(source, name, value):
     return source.replace(mark, f'{mark}{value}<!-- /i18n:{name} -->')
 
 
-def render(page, current, dictionary):
-    source = read_page(page)
+def versioned(source):
+    return re.sub(r'((?:href|src)="(?:\.\.?/|/))(styles\.css|app\.js|language\.js)(?:\?v=[^"]+)?(?=")',
+                  lambda m: m[1] + m[2] + '?v=' + CACHE_VERSION, source)
+
+
+def footer_stores(source, strings, icons):
+    buttons = []
+    for platform, name, label in (('ios', 'App Store', 'Download on the'),
+                                  ('android', 'Google Play', 'Get it on')):
+        unavailable = name + ' link coming soon'
+        status = escape(strings.get(unavailable, unavailable), quote=True)
+        prefix = escape(strings.get(label, label))
+        buttons.append(f'<a class="store-button" data-store="{platform}" data-store-unavailable="{status}">'
+                       f'{icons[platform]}<span><small>{prefix}</small>'
+                       f'<strong data-store-label>{name}</strong></span></a>')
+    return generated(source, 'store-buttons', '<div class="footer-stores">' + ''.join(buttons) + '</div>')
+
+
+def render(page, current, dictionary, icons):
+    source = versioned(read_page(page))
     canonical = SITE + public_path(page, current)
-    source = re.sub(r'\./(styles\.css|app\.js|language\.js)(?:\?v=[^"]+)?',
-                    lambda m: './' + m[1] + '?v=' + CACHE_VERSION, source)
     soup = BeautifulSoup(source, 'html.parser')
     if current != 'en':
         soup.html['lang'] = LOCALES[current][2]
@@ -224,6 +241,9 @@ def render(page, current, dictionary):
                    f'<button type="button" aria-label="{UI[4]}">×</button></div>')
     source = generated(source, 'header', header)
     source = generated(source, 'footer', menu(page, current, dictionary, footer=True))
+    source = footer_stores(source, dictionary, icons)
+    if page == 'index.html':
+        source = generated(source, 'download-apple-icon', icons['ios'])
     if page in ('privacy.html', 'terms.html', 'account-deletion.html') and current != 'en':
         note = f'<p class="translation-notice">{escape(dictionary[UI[2]])} '
         note += f'<a href="{relative_path(page, current, "en")}">{escape(dictionary[UI[3]])}</a></p>'
@@ -240,6 +260,9 @@ def main():
     if args.extract:
         print(json.dumps(keys, ensure_ascii=False, indent=2))
         return
+    home = BeautifulSoup(read_page('index.html'), 'html.parser')
+    icons = {platform: str(home.select_one(f'.hero [data-store="{platform}"] svg'))
+             for platform in ('ios', 'android')}
     for current in LOCALES:
         dictionary = {} if current == 'en' else json.loads((ROOT / 'locales' / f'{current}.json').read_text())
         if current != 'en':
@@ -248,10 +271,11 @@ def main():
                 raise ValueError(f'{current}: {len(missing)} missing or invalid messages: {missing[:3]}')
         for page in PAGES:
             path = ROOT / ('' if current == 'en' else current) / page
-            update(path, render(page, current, dictionary), args.check)
+            update(path, render(page, current, dictionary, icons), args.check)
+    for page in ('404.html', *(f'{tool}/index.html' for tool in TOOL_PAGES)):
+        update(ROOT / page, footer_stores(versioned(read_page(page)), {}, icons), args.check)
     entries = [SITE + public_path(page, slug) for slug in LOCALES for page in PAGES]
-    entries[1:1] = [SITE + '/' + page + '/' for page in
-                    ('sprint-time-calculator', '40-yard-dash', 'sprint-comparison')]
+    entries[1:1] = [SITE + '/' + page + '/' for page in TOOL_PAGES]
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sitemap += ''.join(f'  <url><loc>{url}</loc></url>\n' for url in entries) + '</urlset>\n'
     update(ROOT / 'sitemap.xml', sitemap, args.check)

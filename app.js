@@ -24,7 +24,8 @@
       link.removeAttribute('aria-disabled');
       link.classList.remove('is-disabled');
     } else {
-      link.href = '#availability';
+      if (link.closest('.footer-stores')) link.removeAttribute('href');
+      else link.href = '#availability';
       link.setAttribute('aria-disabled', 'true');
       link.classList.add('is-disabled');
       const label = link.querySelector('[data-store-label]');
